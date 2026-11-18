@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpotPop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="brand">📍 SpotPop</div>
+        <nav>
+            <ul>
+                <li><button type="button">Home</button></li>
+                <li><button type="button">Explore</button></li>
+                <li><button type="button">Map</button></li>
+                <li class="login-link"><button type="button">Log out</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="top-bar">
+            <button type="button" class="my-avatar"></button>
+        </div>
+
+        <section id="home" class="page">
+            <h1>Home</h1>
+            <hr>
+
+            <div class="post-area">
+                <div id="following-users"></div>
+
+                <details class="post-box">
+                    <summary>+ Post</summary>
+
+                    <div class="post-form">
+                        <h2>Post a Spot</h2>
+
+                        <input type="file" accept="image/*">
+                        <textarea placeholder="Write a caption"></textarea>
+                        <input type="text" placeholder="Location">
+
+                        <select>
+                            <option value="">Choose category</option>
+                            <option value="food">Food</option>
+                            <option value="travel">Travel</option>
+                            <option value="fun">Fun</option>
+                            <option value="adventure">Adventure</option>
+                        </select>
+
+                        <button type="button">Share Post</button>
+                    </div>
+                </details>
+            </div>
+            <div id="feed"></div>
+        </section>
+
+        <section id="explore" class="page">
+            <h1>Explore</h1>
+            <hr>
+
+            <input type="search" id="search-users" placeholder="Search people">
+            <div id="user-results"></div>
+            <input type="search" id="search-posts" placeholder="Search posts">
+            <div id="explore-posts" class="photo-grid"></div>
+        </section>
+
+        <section id="map" class="page">
+            <h1>My Map</h1>
+            <hr><div id="map-pins"></div>
+            <button type="button">+ Post</button>
+        </section>
+
+        <section id="profile" class="page">
+            <h1>Profile</h1>
+            <hr><div class="profile-info">
+                <span id="profile-avatar" class="avatar">👩🏻</span>
+                <div class="profile-details">
+                    <h2 id="profile-name">Your Profile</h2>
+                    <p id="profile-bio"></p>
+
+                    <div class="profile-stats">
+                        <span><strong id="post-count">0</strong> Posts</span>
+                        <span><strong id="follower-count">0</strong> Followers</span>
+                        <span><strong id="following-count">0</strong> Following</span>
+                    </div>
+                </div>
+            </div>
+
+            <details class="edit-profile">
+                <summary>Edit profile</summary>
+
+                <div class="form-box">
+                    <h2>Edit profile</h2>
+                    <input type="text" id="edit-name" placeholder="Name">
+                    <textarea id="edit-bio" placeholder="Write a short bio"></textarea>
+
+                    <select id="edit-avatar">
+                        <option value="">Choose avatar</option>
+                        <option value="🧛🏽‍♀️">🧛🏽‍♀️</option>
+                        <option value="👩🏻">👩🏻</option>
+                        <option value="👨🏻">👨🏻</option>
+                        <option value="👱🏻‍♀️">👱🏻‍♀️</option>
+                        <option value="👱🏻">👱🏻</option>
+                    </select>
+
+                    <button type="button" id="save-profile">Save</button>
+                </div>
+            </details>
+
+            <h2>My Posts</h2>
+            <div id="profile-posts" class="photo-grid"></div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">@ 2026 SpotPop</footer>
+
+</body>
+</html>
