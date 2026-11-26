@@ -5,30 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SpotPop</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../CSS/style.css">
 </head>
 <body>
 
     <header class="site-header">
         <div class="brand">📍 SpotPop</div>
-        <nav>
+
+        <nav aria-label="Main navigation">
             <ul>
-                <li><button type="button">Home</button></li>
-                <li><button type="button">Explore</button></li>
-                <li><button type="button">Map</button></li>
-                <li class="login-link"><button type="button">Log out</button></li>
+                <li><a href="index.html" data-page="home">Home</a></li>
+                <li><a href="index.html" data-page="explore">Explore</a></li>
+                <li><a href="index.html" data-page="map">Map</a></li>
+                <li class="login-link"><button type="button" id="logout-btn">Log out</button>
+                </li>
             </ul>
         </nav>
     </header>
 
     <main>
         <div class="top-bar">
-            <button type="button" class="my-avatar"></button>
+            <a href="index.html" data-page="profile" class="my-avatar">👩🏻</a>
         </div>
 
         <section id="home" class="page">
             <h1>Home</h1>
             <hr>
+
+            <h2>Following</h2>
 
             <div class="post-area">
                 <div id="following-users"></div>
@@ -39,11 +43,11 @@
                     <div class="post-form">
                         <h2>Post a Spot</h2>
 
-                        <input type="file" accept="image/*">
-                        <textarea placeholder="Write a caption"></textarea>
-                        <input type="text" placeholder="Location">
+                        <input type="file" id="post-image" accept="image/*">
+                        <textarea id="post-caption" placeholder="Write a caption"></textarea>
+                        <input type="text" id="post-location" placeholder="Location">
 
-                        <select>
+                        <select id="post-category">
                             <option value="">Choose category</option>
                             <option value="food">Food</option>
                             <option value="travel">Travel</option>
@@ -51,10 +55,11 @@
                             <option value="adventure">Adventure</option>
                         </select>
 
-                        <button type="button">Share Post</button>
+                        <button type="button" id="share-post">Share Post</button>
                     </div>
                 </details>
             </div>
+
             <div id="feed"></div>
         </section>
 
@@ -62,24 +67,37 @@
             <h1>Explore</h1>
             <hr>
 
-            <input type="search" id="search-users" placeholder="Search people">
+            <input type="search" id="search" placeholder="Search people, posts or locations">
+
+            <div class="categories">
+                <button type="button">All</button>
+                <button type="button">Food</button>
+                <button type="button">Travel</button>
+                <button type="button">Fun</button>
+                <button type="button">Adventure</button>
+            </div>
+
             <div id="user-results"></div>
-            <input type="search" id="search-posts" placeholder="Search posts">
             <div id="explore-posts" class="photo-grid"></div>
         </section>
 
+        <!-- Map -->
         <section id="map" class="page">
             <h1>My Map</h1>
-            <hr><div id="map-pins"></div>
-            <button type="button">+ Post</button>
+            <hr>
+
+            <div id="map-pins"></div>
         </section>
 
+        <!-- Profile -->
         <section id="profile" class="page">
             <h1>Profile</h1>
-            <hr><div class="profile-info">
+            <hr>
+
+            <div class="profile-info">
                 <span id="profile-avatar" class="avatar">👩🏻</span>
+
                 <div class="profile-details">
-                    <h2 id="profile-name">Your Profile</h2>
                     <p id="profile-bio"></p>
 
                     <div class="profile-stats">
@@ -91,10 +109,11 @@
             </div>
 
             <details class="edit-profile">
-                <summary>Edit profile</summary>
+                <summary>Edit Profile</summary>
 
                 <div class="form-box">
-                    <h2>Edit profile</h2>
+                    <h2>Edit Profile</h2>
+
                     <input type="text" id="edit-name" placeholder="Name">
                     <textarea id="edit-bio" placeholder="Write a short bio"></textarea>
 
@@ -118,6 +137,8 @@
     </main>
 
     <footer class="site-footer">@ 2026 SpotPop</footer>
+    <script src="../js/script.js"></script>
+
 
 </body>
 </html>
